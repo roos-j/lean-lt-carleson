@@ -21,6 +21,13 @@ open MeasureTheory Filter Topology Function Real Set SchwartzMap
 
 variable {n : ℕ}
 
+/-- **Carleson's theorem.** The Fourier series of a `2π`-periodic `L²` function
+on `ℝ` converges pointwise almost everywhere. -/
+theorem classical_carleson (f : ℝ → ℂ) (hper : Periodic f (2 * π))
+    (hf : MemLp f 2 (volume.restrict (Ico 0 (2 * π)))) :
+    ∀ᵐ x, Tendsto (fun N ↦ fourierPartialSum f N x) atTop (𝓝 (f x)) :=
+  Auto.classical_carleson f hper hf
+
 /-- Theorem 1.1 of `arXiv:1710.10962` proving a weak (2,2) a priori bound for
 Carleson operators associated with anisotropic multipliers on `ℝ^n`. -/
 theorem anisotropic_carleson (α : Fin n → ℕ) (hα : ∀ i, 1 ≤ α i) (hn : 0 < n) (ν₀ : ℕ)
@@ -29,12 +36,5 @@ theorem anisotropic_carleson (α : Fin n → ℕ) (hα : ∀ i, 1 ≤ α i) (hn 
         weakL2Norm volume (carlesonOperator m f) ≤
           ENNReal.ofReal C * (multiplierNorm α ν₀ m) * eLpNorm f 2 volume :=
   Auto.anisotropic_carleson α hα hn ν₀ hν₀
-
-/-- **Carleson's theorem.** The Fourier series of a `2π`-periodic `L²` function
-on `ℝ` converges pointwise almost everywhere. -/
-theorem classical_carleson (f : ℝ → ℂ) (hper : Periodic f (2 * π))
-    (hf : MemLp f 2 (volume.restrict (Ico 0 (2 * π)))) :
-    ∀ᵐ x, Tendsto (fun N ↦ fourierPartialSum f N x) atTop (𝓝 (f x)) :=
-  Auto.classical_carleson f hper hf
 
 end
