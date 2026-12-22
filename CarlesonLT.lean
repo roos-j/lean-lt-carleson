@@ -11,5 +11,6 @@ public import CarlesonLT.Auto.AnisotropicCarleson
 public import CarlesonLT.Auto.ParametricIntegralContDiff
 public import CarlesonLT.Auto.HardyLittlewoodMaximal
 public import CarlesonLT.Auto.ClassicalCarleson
+public import CarlesonLT.Auto.LpBounds
 public import CarlesonLT.Defs
 public import CarlesonLT.Theorems

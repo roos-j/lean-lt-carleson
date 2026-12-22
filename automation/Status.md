@@ -122,3 +122,14 @@ complete | R7 step 5 | a.e. convergence on ℝ (Fourier inversion for smooth com
 complete | R7 step 6 | Dirichlet kernel `∑_{|k|≤N} e^{2πikz} = sin((2N+1)πz)/sin(πz)`; `|1/sin(πz) − 1/(πz)|` bounded on `0<|z|≤1/2` (`Auto.dirichletPer_mul_sin`, `Auto.abs_corrPhi_le`, `Auto.indicator_dirichletPer_eq`) | 2026-09-27T07:50:13-04:00
 complete | R7 step 7 | localization on windows `(a−1, a+2]` and Riemann–Lebesgue; Carleson's theorem (`Auto.memLp_window`, `Auto.fourierPartialSum1_eq_local`, `Auto.tendsto_integral_mul_sin`, `Auto.carleson_fourierSeries`) | 2026-09-27T07:50:13-04:00
 
+
+## `L^p` bounds, `1 < p < ∞` (file `CarlesonLT/Auto/LpBounds.lean`)
+
+complete | `L^p` step 1 | restricted estimate `Λ_S(f,E') ≤ C‖m‖ min(a,b)(1+\|log(a/b)\|)` on a major subset `E'` chosen before `S` (`Auto.restricted_estimate`) | 2026-12-22T11:23:13-05:00
+complete | `L^p` step 2 | exceptional set `Ω = {M1_F > δ}`, `δ ≃ \|F\|/\|E\|`; openness, Lebesgue differentiation and tail averages for gauge balls (`Auto.isOpen_maximal_gt`, `Auto.ae_le_maximal_indicator`, `Auto.tail_average`) | 2026-12-22T11:23:13-05:00
+complete | `L^p` step 3 | tiles with `I_P ⊆ Ω` summed directly; bounded overlap of the central cores of the cubes (`Auto.sum_cubes_le`, `Auto.Lam_inside_le`) | 2026-12-22T11:23:13-05:00
+complete | `L^p` step 4 | 2-tree Bessel inequality, Whitney decomposition of `Ω`, energy of the tiles with `I_P ⊄ Ω` is `≤ Cδ` (`Auto.sum_sq_is2Tree_le`, `Auto.exists_mem_whit`, `Auto.energy_outside_le`) | 2026-12-22T11:23:13-05:00
+complete | `L^p` step 5 | iteration of the mass and energy steps over the levels `min(M, 4^k a)`, `min(Kd, 2^k √b)` and the summation (`Auto.sum_min_mul_min_le`, `Auto.Lam_energy_le`) | 2026-12-22T11:23:13-05:00
+complete | `L^p` step 6 | weak type `\|{\|T_S f\| > λ}\| ≤ (C‖m‖/λ)^q \|F\|` for `\|f\| ≤ 1_F`, `1 < q < ∞` (`Auto.weak_type_TS`) | 2026-12-22T11:23:13-05:00
+complete | `L^p` step 7 | strong `(p,p)` for `T_S`, uniformly in `S`, `N`, by splitting `f` into dyadic level sets (`Auto.strong_type_TS`) | 2026-12-22T11:23:13-05:00
+complete | `L^p` step 8 | transfer: limit to all tiles, maximum over finitely many frequencies, averaging (Jensen), `R → ∞`, cone decomposition; main theorem and the line corollary (`Auto.anisotropic_carleson_Lp`, `Auto.measurable_carlesonOperator`, `Auto.partialFourier_Lp`; axioms: propext, Classical.choice, Quot.sound) | 2026-12-22T11:39:11-05:00
