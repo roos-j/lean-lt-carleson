@@ -11,16 +11,16 @@ public import CarlesonLT.Auto.AnisotropicCarleson
 /-!
 # The classical Carleson theorems
 
-Derived from the anisotropic Carleson theorem `Auto.thm_1_1` (J. Roos, arXiv:1710.10962, Theorem 1.1)
+Derived from the anisotropic Carleson theorem `CarlesonLT.Auto.thm_1_1` (J. Roos, arXiv:1710.10962, Theorem 1.1)
 in dimension `n = 1` with the multiplier `m = 1_{(0,∞)}`.
 
-* `Auto.carleson_real_line`: for `f ∈ L²(ℝ)` (as `MemLp f 2`), the partial Fourier integrals
+* `CarlesonLT.Auto.carleson_real_line`: for `f ∈ L²(ℝ)` (as `MemLp f 2`), the partial Fourier integrals
   `S_R f(x) = ∫ f(y) sin(2πR(x−y))/(π(x−y)) dy` converge to `f(x)` for almost every `x`;
-  `Auto.carleson_fourierIntegral`: for `f ∈ L¹ ∩ L²`, `∫_{-R}^{R} 𝓕f(ξ) e^{2πixξ} dξ → f(x)` a.e.
-* `Auto.carleson_fourierSeries`: **Carleson's theorem** (L. Carleson, *On convergence and growth of
+  `CarlesonLT.Auto.carleson_fourierIntegral`: for `f ∈ L¹ ∩ L²`, `∫_{-R}^{R} 𝓕f(ξ) e^{2πixξ} dξ → f(x)` a.e.
+* `CarlesonLT.Auto.carleson_fourierSeries`: **Carleson's theorem** (L. Carleson, *On convergence and growth of
   partial sums of Fourier series*, Acta Math. 116 (1966), 135–157): for a `1`-periodic `f` with
   `MemLp f 2` on `(0,1]`, the symmetric partial sums of its Fourier series converge to `f(x)` for
-  almost every `x`. `Auto.classical_carleson` states it for `2π`-periodic `f` with `MemLp f 2` on
+  almost every `x`. `CarlesonLT.Auto.classical_carleson` states it for `2π`-periodic `f` with `MemLp f 2` on
   `[0, 2π)`, using Mathlib's Fourier coefficients `fourierCoeffOn` and characters `fourier`.
 
 The proof of the real-line result is the standard one: the maximal partial Fourier integral is
@@ -38,7 +38,7 @@ open scoped InnerProductSpace NNReal ENNReal SchwartzMap ComplexConjugate Fourie
 
 noncomputable section
 
-namespace Auto
+namespace CarlesonLT.Auto
 
 /-! ### Step 1: the one-dimensional Carleson operator -/
 
@@ -1041,4 +1041,4 @@ theorem classical_carleson (f : ℝ → ℂ) (hper : Function.Periodic f (2 * π
     simp_rw [fourierPartialSum_eq_fourierPartialSum1]
   rw [hset, Real.volume_preimage_mul_left (inv_ne_zero hπ), h, mul_zero]
 
-end Auto
+end CarlesonLT.Auto

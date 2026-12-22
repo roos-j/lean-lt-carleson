@@ -41,7 +41,7 @@ Discrepancies: `automation/ErrorReport.md`.
 - Lean package/library `CarlesonLT` (renamed by R8); top-level import file `CarlesonLT.lean`
   (default whole-module root; no `roots`/`globs`).
 - Main formalization files: `CarlesonLT/Auto/ModelOperator.lean` (Theorem 3.2) and `CarlesonLT/Auto/AnisotropicCarleson.lean` (module
-  `CarlesonLT.Auto.AnisotropicCarleson`; the library source root is `CarlesonLT/`), everything in `namespace Auto`.
+  `CarlesonLT.Auto.AnisotropicCarleson`; the library source root is `CarlesonLT/`), everything in `namespace CarlesonLT.Auto`.
   Qualifying reusable prerequisites: one file each directly in `CarlesonLT/Auto/`, justified in `Status.md`.
 - Header of each `CarlesonLT/Auto/` file (Mathlib style, R41): `/-` on its own line, then
   `Copyright (c) 2026 Joris Roos. All rights reserved.`, `Released under Apache 2.0 license as described in the file LICENSE.`,

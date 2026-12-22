@@ -18,10 +18,10 @@ Part of the formalization of Theorem 1.1 of
   J. Fourier Anal. Appl. (doi:10.1007/s00041-018-09657-7).
 
 This file contains the reduction of Theorem 1.1 to the bound for the model operator
-(Theorem 3.2, `Auto.thm_3_2` in `CarlesonLT/Auto/ModelOperator.lean`): the averaging procedure and
+(Theorem 3.2, `CarlesonLT.Auto.thm_3_2` in `CarlesonLT/Auto/ModelOperator.lean`): the averaging procedure and
 Lemma 3.3 (Section 3), and the proof of Theorem 1.1 itself (cone decomposition, reflections,
-averaging and weak type bounds). The main results are `Auto.thm_1_1` and
-`Auto.anisotropic_carleson`, the latter in the formulation of `CarlesonLT/Defs.lean`.
+averaging and weak type bounds). The main results are `CarlesonLT.Auto.thm_1_1` and
+`CarlesonLT.Auto.anisotropic_carleson`, the latter in the formulation of `CarlesonLT/Defs.lean`.
 -/
 
 @[expose] public section
@@ -32,7 +32,7 @@ noncomputable section
 open MeasureTheory Real Complex UnitAddTorus
 open scoped NNReal ENNReal InnerProductSpace SchwartzMap ComplexConjugate
 
-namespace Auto
+namespace CarlesonLT.Auto
 
 variable {n : ℕ}
 
@@ -3161,7 +3161,7 @@ theorem measurable_XiR (α : Fin n → ℕ) (r : Fin n → Fin 2) :
     (((continuous_PhiP α _).measurable.comp h2).pow_const 2)
 
 /-- The averaging integrand of a Schwartz function is jointly measurable in `(x, η, y, s)`
-(via the Fourier formula `Auto.avgIntegrand_eq`). -/
+(via the Fourier formula `CarlesonLT.Auto.avgIntegrand_eq`). -/
 theorem measurable_avgIntegrand (α : Fin n → ℕ) (hα : ∀ i, 1 ≤ α i) {r : Fin n → Fin 2}
     (hr : r ≠ 0) {m : Rn n → ℂ} (hm : ClassM α (absA α + 1) m) (f : 𝓢(Rn n, ℂ)) :
     Measurable fun p : Rn n × Rn n × Rn n × ℝ =>
@@ -4372,4 +4372,4 @@ theorem anisotropic_carleson (α : Fin n → ℕ) (hα : ∀ i, 1 ≤ α i) (hn 
 
 end
 
-end Auto
+end CarlesonLT.Auto

@@ -22,7 +22,7 @@ This file contains the time-frequency analysis of the dyadic model operator (Sec
 the paper, except the averaging procedure): anisotropic dilations and multiplier classes, tiles and
 wave packets with the estimates of Sections 4 and 8, convergence of the model sum, the reduction of
 Theorem 3.2 to the key estimate (4.1), the mass lemma (Section 5), the energy lemma (Section 6),
-the tree estimate (Section 7) and the iteration (4.10)-(4.12). The main result is `Auto.thm_3_2`.
+the tree estimate (Section 7) and the iteration (4.10)-(4.12). The main result is `CarlesonLT.Auto.thm_3_2`.
 The reduction of Theorem 1.1 to Theorem 3.2 (Lemma 3.3 and the proof of Theorem 1.1) is in
 `CarlesonLT/Auto/AnisotropicCarleson.lean`.
 
@@ -31,7 +31,7 @@ The reduction of Theorem 1.1 to Theorem 3.2 (Lemma 3.3 and the proof of Theorem 
 * `ℝⁿ` is `EuclideanSpace ℝ (Fin n)`, abbreviated `Rn n`.
 * The exponent vector `α : Fin n → ℕ` has positive integer entries (the paper's standing assumption,
   §1); the normalization `α₁ = 1` is not needed.
-* The Fourier transform is `f̂(ξ) = ∫ f(x) e^{-i x·ξ} dx` (see `Auto.fhat`).
+* The Fourier transform is `f̂(ξ) = ∫ f(x) e^{-i x·ξ} dx` (see `CarlesonLT.Auto.fhat`).
 -/
 
 @[expose] public section
@@ -42,7 +42,7 @@ noncomputable section
 open MeasureTheory Real Complex UnitAddTorus
 open scoped NNReal ENNReal InnerProductSpace SchwartzMap ComplexConjugate
 
-namespace Auto
+namespace CarlesonLT.Auto
 
 /-- The Euclidean space `ℝⁿ`, on which all functions in the paper live. -/
 abbrev Rn (n : ℕ) : Type := EuclideanSpace ℝ (Fin n)
@@ -8664,4 +8664,4 @@ theorem thm_3_2 (α : Fin n → ℕ) (hα : ∀ i, 1 ≤ α i) (hn : 0 < n) {r :
   calc _ ≤ _ := h
     _ = _ := by ring
 
-end Auto
+end CarlesonLT.Auto

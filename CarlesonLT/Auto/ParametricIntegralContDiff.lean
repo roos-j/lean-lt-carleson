@@ -36,7 +36,7 @@ noncomputable section
 
 open MeasureTheory Set Metric
 
-namespace Auto
+namespace CarlesonLT.Auto
 
 universe u
 
@@ -144,4 +144,4 @@ theorem contDiff_integral_of_vanish {F : Type u} [NormedAddCommGroup F] [NormedS
   contDiff_infty.mpr fun n =>
     contDiff_integral_of_vanish_nat n (hΦ.of_le (by exact_mod_cast le_top)) hK hsupp
 
-end Auto
+end CarlesonLT.Auto

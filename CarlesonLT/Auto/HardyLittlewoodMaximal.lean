@@ -51,7 +51,7 @@ noncomputable section
 open MeasureTheory Set
 open scoped ENNReal NNReal
 
-namespace Auto
+namespace CarlesonLT.Auto
 
 /-- A homogeneous gauge on an additive group with measure `μ`: a continuous, nonnegative, symmetric,
 subadditive function whose balls have measure `r^D μ{ρ ≤ 1}`. -/
@@ -778,4 +778,4 @@ theorem maximal_le_of_rho_sub_le (g : E → ℝ≥0∞) {x y : E} {lam : ℝ}
 
 end HomGauge
 
-end Auto
+end CarlesonLT.Auto
